@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "Abstract threads of light in a dark, liminal space.",
+      "imageUrl": "https://images.unsplash.com/photo-1563305096-9af2877f57f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhYnN0cmFjdCUyMGRhcmt8ZW58MHx8fHwxNzY2NTgzMjQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract dark"
+    },
+    {
+      "id": "logo",
+      "description": "Liminal Threads logo",
+      "imageUrl": "https://images.unsplash.com/photo-1676988931715-d5adcf60e32e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtaW5pbWFsJTIwbG9nb3xlbnwwfHx8fDE3NjY1OTQ5OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimal logo"
+    },
+    {
+      "id": "t-shirt-white-abstract",
+      "description": "White t-shirt with an abstract graphic.",
+      "imageUrl": "https://images.unsplash.com/photo-1657016028615-0157f9e43678?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0c2hpcnQlMjBmYXNoaW9ufGVufDB8fHx8MTc2NjU5NDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tshirt fashion"
+    },
+    {
+      "id": "t-shirt-black-abstract",
+      "description": "Black t-shirt with an abstract graphic.",
+      "imageUrl": "https://images.unsplash.com/photo-1696086152586-09a0855dbc9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0c2hpcnQlMjBmYXNoaW9ufGVufDB8fHx8MTc2NjU5NDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tshirt fashion"
+    },
+    {
+      "id": "t-shirt-white-geometric",
+      "description": "White t-shirt with a geometric graphic.",
+      "imageUrl": "https://images.unsplash.com/photo-1657016028615-0157f9e43678?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0c2hpcnQlMjBmYXNoaW9ufGVufDB8fHx8MTc2NjU5NDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tshirt fashion"
+    },
+    {
+      "id": "t-shirt-black-geometric",
+      "description": "Black t-shirt with a geometric graphic.",
+      "imageUrl": "https://images.unsplash.com/photo-1696086152586-09a0855dbc9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0c2hpcnQlMjBmYXNoaW9ufGVufDB8fHx8MTc2NjU5NDk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tshirt fashion"
+    },
+    {
+      "id": "featured-1",
+      "description": "Featured t-shirt 1",
+      "imageUrl": "https://images.unsplash.com/photo-1627577279497-4b24bf1021b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYXNoaW9uJTIwbW9kZWx8ZW58MHx8fHwxNzY2NDk0MDg5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion model"
+    },
+    {
+      "id": "featured-2",
+      "description": "Featured t-shirt 2",
+      "imageUrl": "https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXNoaW9uJTIwc3R5bGV8ZW58MHx8fHwxNzY2NTYzMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion style"
+    },
+    {
+      "id": "featured-3",
+      "description": "Featured t-shirt 3",
+      "imageUrl": "https://images.unsplash.com/photo-1631856952902-261e177603ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2xvdGhpbmclMjBkZXRhaWx8ZW58MHx8fHwxNzY2NTk0OTkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "clothing detail"
+    }
+  ]
 }
