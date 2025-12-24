@@ -2,7 +2,8 @@
 
 import * as React from 'react';
 import Image from 'next/image';
-import { Check, Info } from 'lucide-react';
+import { Check, Info, Loader2 } from 'lucide-react';
+import { loadStripe } from '@stripe/stripe-js';
 
 import type { Product, ProductColor, ProductSize, ProductGraphic } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -16,16 +17,23 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { useToast } from '@/hooks/use-toast';
+import { createCheckoutSession } from '@/app/actions';
 
 interface ProductSelectorProps {
   product: Product;
 }
+
+// Load stripe on the client
+const stripePromise = loadStripe(
+  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY as string
+);
 
 export function ProductSelector({ product }: ProductSelectorProps) {
   const [selectedSize, setSelectedSize] = React.useState<ProductSize>(product.sizes[0]);
   const [selectedColor, setSelectedColor] = React.useState<ProductColor>(product.colors[0]);
   const [selectedGraphic, setSelectedGraphic] = React.useState<ProductGraphic>(product.graphics[0]);
   const { toast } = useToast();
+  const [isCheckingOut, setIsCheckingOut] = React.useState(false);
 
   const selectedVariant = React.useMemo(() => {
     return product.variants.find(
@@ -39,15 +47,58 @@ export function ProductSelector({ product }: ProductSelectorProps) {
     return image || PlaceHolderImages[0];
   }, [selectedVariant]);
 
-  const handleBuyNow = () => {
-    // This is a placeholder for Stripe Checkout integration.
-    // In a real application, you would call a server action here
-    // to create a Stripe Checkout session and redirect the user.
-    toast({
-      title: 'Checkout Initiated',
-      description: `Redirecting to payment for ${product.name} (${selectedSize}, ${selectedColor}, ${selectedGraphic.name}).`,
+  const handleBuyNow = async () => {
+    setIsCheckingOut(true);
+    if (!selectedVariant) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Please select a valid product variant.',
+      });
+      setIsCheckingOut(false);
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('productId', product.id);
+    formData.append('variantSku', selectedVariant.sku);
+    
+    const result = await createCheckoutSession(null, formData);
+
+    if (result.message !== 'success' || !result.sessionId) {
+      toast({
+        variant: 'destructive',
+        title: 'Checkout Error',
+        description: result.message || 'Could not create a checkout session.',
+      });
+      setIsCheckingOut(false);
+      return;
+    }
+    
+    const stripe = await stripePromise;
+    if (!stripe) {
+       toast({
+        variant: 'destructive',
+        title: 'Stripe Error',
+        description: 'Stripe.js failed to load.',
+      });
+      setIsCheckingOut(false);
+      return;
+    }
+
+    const { error } = await stripe.redirectToCheckout({
+      sessionId: result.sessionId,
     });
-    console.log('Buying now:', selectedVariant);
+
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Redirect Error',
+        description: error.message || 'Failed to redirect to Stripe.',
+      });
+    }
+    
+    setIsCheckingOut(false);
   };
 
   return (
@@ -161,8 +212,15 @@ export function ProductSelector({ product }: ProductSelectorProps) {
           </div>
         </div>
 
-        <Button size="lg" className="mt-8 w-full" onClick={handleBuyNow}>
-          Buy Now
+        <Button size="lg" className="mt-8 w-full" onClick={handleBuyNow} disabled={isCheckingOut}>
+          {isCheckingOut ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Redirecting...
+            </>
+          ) : (
+            'Buy Now'
+          )}
         </Button>
       </div>
     </div>
