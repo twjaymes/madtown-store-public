@@ -5,15 +5,20 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Shirt } from 'lucide-react';
 
-import { siteConfig } from '@/lib/config';
+import { useSiteConfig } from '@/hooks/use-site-config';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import type { NavItem } from '@/lib/types';
 
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const { siteConfig, loading } = useSiteConfig();
+
+  if (loading) {
+    // You can return a loading skeleton here if you want
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">

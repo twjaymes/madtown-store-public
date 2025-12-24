@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { productData } from '@/lib/config';
+import { getProductData } from '@/lib/config';
 import { ProductSelector } from '@/components/product/ProductSelector';
 import { TagSuggester } from '@/components/ai/TagSuggester';
 
@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   description: 'Explore the collection of Liminal Threads graphic tees.',
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const productData = await getProductData();
   const product = productData[0]; // We only have one product
 
   if (!product) {

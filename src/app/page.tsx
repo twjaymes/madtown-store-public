@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { siteConfig, productData } from '@/lib/config';
+import { getSiteConfig, getProductData } from '@/lib/config';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 
-export default function Home() {
+export default async function Home() {
+  const siteConfig = await getSiteConfig();
+  const productData = await getProductData();
+
   const featuredProducts = productData.slice(0, 3).map((p, i) => {
     const image = PlaceHolderImages.find((img) => img.id === `featured-${i + 1}`);
     return {

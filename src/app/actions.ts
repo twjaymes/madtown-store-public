@@ -1,7 +1,7 @@
 'use server';
 
 import { suggestProductTags } from '@/ai/flows/suggest-product-tags';
-import { productData } from '@/lib/config';
+import { getProductData } from '@/lib/config';
 import type { ProductVariant } from '@/lib/types';
 import { z } from 'zod';
 import Stripe from 'stripe';
@@ -58,7 +58,8 @@ export async function createCheckoutSession(prevState: any, formData: FormData) 
   }
 
   const { productId, variantSku } = validatedFields.data;
-
+  
+  const productData = await getProductData();
   const product = productData.find((p) => p.id === productId);
   const variant = product?.variants.find((v) => v.sku === variantSku);
 
