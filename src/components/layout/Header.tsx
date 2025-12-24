@@ -5,18 +5,20 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Shirt } from 'lucide-react';
 
-import { useSiteConfig } from '@/hooks/use-site-config';
+import type { SiteConfig } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
-export function Header() {
+interface HeaderProps {
+  siteConfig: SiteConfig;
+}
+
+export function Header({ siteConfig }: HeaderProps) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-  const { siteConfig, loading } = useSiteConfig();
 
-  if (loading) {
-    // You can return a loading skeleton here if you want
+  if (!siteConfig) {
     return null;
   }
 

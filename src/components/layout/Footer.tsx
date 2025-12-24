@@ -1,12 +1,13 @@
 'use client';
 
-import { useSiteConfig } from '@/hooks/use-site-config';
+import type { SiteConfig } from '@/lib/types';
 
-export function Footer() {
-  const { siteConfig, loading } = useSiteConfig();
+interface FooterProps {
+  siteConfig: SiteConfig;
+}
 
-  if (loading) {
-    // You can return a loading skeleton here if you want
+export function Footer({ siteConfig }: FooterProps) {
+  if (!siteConfig) {
     return null;
   }
 

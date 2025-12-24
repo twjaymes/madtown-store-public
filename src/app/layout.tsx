@@ -41,11 +41,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteConfig = await getSiteConfig();
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -58,9 +59,9 @@ export default function RootLayout({
       </head>
       <body className={cn('min-h-screen font-body antialiased')}>
         <div className="relative flex min-h-screen flex-col">
-          <Header />
+          <Header siteConfig={siteConfig} />
           <main className="flex-1">{children}</main>
-          <Footer />
+          <Footer siteConfig={siteConfig} />
         </div>
         <Toaster />
       </body>
